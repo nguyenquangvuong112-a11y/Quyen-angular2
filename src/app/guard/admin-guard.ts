@@ -1,0 +1,20 @@
+import { inject } from '@angular/core';
+import { CanActivateFn, Router } from '@angular/router';
+import e from 'express';
+
+
+export const adminGuard: CanActivateFn = (route, state) => {
+  const router = inject(Router)
+  const userStr = sessionStorage.getItem('user')
+  if (!userStr){
+    router.navigate(['/login'])
+    return false
+  }
+  const user = JSON.parse(userStr)
+  if (user.role === "admin"){
+    return true
+  }else{
+    router.navigate(['/'])
+    return false
+  }
+};
